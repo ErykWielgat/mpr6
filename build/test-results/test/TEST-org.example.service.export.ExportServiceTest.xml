@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="org.example.service.export.ExportServiceTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2025-11-30T11:41:17" hostname="LAPTOP-YG6E" time="0.104">
+<testsuite name="org.example.service.export.ExportServiceTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2025-11-30T12:04:18" hostname="LAPTOP-YG6E" time="0.124">
   <properties/>
-  <testcase name="shouldRetryExportOnFailure()" classname="org.example.service.export.ExportServiceTest" time="0.104"/>
-  <system-out><![CDATA[Błąd zapisu: Błąd dysku!. Ponawiam próbę...
+  <testcase name="shouldThrowExceptionWhenRetryAlsoFails()" classname="org.example.service.export.ExportServiceTest" time="0.102"/>
+  <testcase name="shouldRetryExportOnFailure()" classname="org.example.service.export.ExportServiceTest" time="0.008"/>
+  <testcase name="shouldExportSuccessfullyOnFirstAttempt()" classname="org.example.service.export.ExportServiceTest" time="0.005"/>
+  <testcase name="shouldExportEmptyDataCorrectly()" classname="org.example.service.export.ExportServiceTest" time="0.006"/>
+  <system-out><![CDATA[Błąd zapisu: Awaria 1. Ponawiam próbę...
+Błąd zapisu: Błąd dysku!. Ponawiam próbę...
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

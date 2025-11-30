@@ -20,12 +20,12 @@ public class ExportService {
 
         try {
             // Próba 1
-<span class="nc" id="L23">            fileSystem.write(filePath, content);</span>
+<span class="fc" id="L23">            fileSystem.write(filePath, content);</span>
 <span class="fc" id="L24">        } catch (Exception e) {</span>
 <span class="fc" id="L25">            System.out.println(&quot;Błąd zapisu: &quot; + e.getMessage() + &quot;. Ponawiam próbę...&quot;);</span>
             // Próba 2 (Retry logic)
 <span class="fc" id="L27">            fileSystem.write(filePath, content);</span>
-<span class="nc" id="L28">        }</span>
+<span class="fc" id="L28">        }</span>
 <span class="fc" id="L29">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

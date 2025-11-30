@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="org.example.service.baseServices.EmployeeServiceTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2025-11-30T11:41:16" hostname="LAPTOP-YG6E" time="0.105">
+<testsuite name="org.example.service.baseServices.EmployeeServiceTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2025-11-30T12:04:18" hostname="LAPTOP-YG6E" time="0.085">
   <properties/>
-  <testcase name="Marek Kowal (marek@example.com) - CompanyE - STAZYSTA - 3000,00 awansuje z PROGRAMISTA do 8000" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.006"/>
+  <testcase name="Marek Kowal (marek@example.com) - CompanyE - STAZYSTA - 3000,00 awansuje z PROGRAMISTA do 8000" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.007"/>
   <testcase name="Ela Nowak (ela@example.com) - CompanyF - PROGRAMISTA - 8000,00 awansuje z MANAGER do 12000" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.001"/>
-  <testcase name="Robert Lewandowski (robert@example.com) - CompanyG - MANAGER - 12000,00 awansuje z WICEPREZES do 18000" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.002"/>
-  <testcase name="Podwyżka 5.0% powinna zwiększyć pensję poprawnie" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.002"/>
+  <testcase name="Robert Lewandowski (robert@example.com) - CompanyG - MANAGER - 12000,00 awansuje z WICEPREZES do 18000" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.001"/>
+  <testcase name="Podwyżka 5.0% powinna zwiększyć pensję poprawnie" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.003"/>
   <testcase name="Podwyżka 10.0% powinna zwiększyć pensję poprawnie" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.001"/>
-  <testcase name="Podwyżka 15.0% powinna zwiększyć pensję poprawnie" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.001"/>
-  <testcase name="Podwyżka 20.0% powinna zwiększyć pensję poprawnie" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.002"/>
-  <testcase name="Podwyżka 50% na pensję 4500 dla STAZYSTA powinna zakończyć się wyjątkiem jeśli przekroczy maxSalary" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.026"/>
-  <testcase name="Podwyżka 50% na pensję 12000 dla PROGRAMISTA powinna zakończyć się wyjątkiem jeśli przekroczy maxSalary" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.001"/>
-  <testcase name="Podwyżka 100% na pensję 15000 dla MANAGER powinna zakończyć się wyjątkiem jeśli przekroczy maxSalary" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.002"/>
-  <testcase name="Awans STAZYSTA -&gt; PROGRAMISTA powinien ustawić pensję na 8000" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.003"/>
+  <testcase name="Podwyżka 15.0% powinna zwiększyć pensję poprawnie" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.002"/>
+  <testcase name="Podwyżka 20.0% powinna zwiększyć pensję poprawnie" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.001"/>
+  <testcase name="Podwyżka 50% na pensję 4500 dla STAZYSTA powinna zakończyć się wyjątkiem jeśli przekroczy maxSalary" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.013"/>
+  <testcase name="Podwyżka 50% na pensję 12000 dla PROGRAMISTA powinna zakończyć się wyjątkiem jeśli przekroczy maxSalary" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.002"/>
+  <testcase name="Podwyżka 100% na pensję 15000 dla MANAGER powinna zakończyć się wyjątkiem jeśli przekroczy maxSalary" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.001"/>
+  <testcase name="Awans STAZYSTA -&gt; PROGRAMISTA powinien ustawić pensję na 8000" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.002"/>
   <testcase name="Awans PROGRAMISTA -&gt; MANAGER powinien ustawić pensję na 12000" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.001"/>
-  <testcase name="Awans MANAGER -&gt; WICEPREZES powinien ustawić pensję na 18000" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.0"/>
-  <testcase name="Awans WICEPREZES -&gt; PREZES powinien ustawić pensję na 25000" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.001"/>
-  <testcase name="Nieprawidłowy awans WICEPREZES" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.002"/>
+  <testcase name="Awans MANAGER -&gt; WICEPREZES powinien ustawić pensję na 18000" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.001"/>
+  <testcase name="Awans WICEPREZES -&gt; PREZES powinien ustawić pensję na 25000" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.002"/>
+  <testcase name="Nieprawidłowy awans WICEPREZES" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.001"/>
   <testcase name="Nieprawidłowy awans MANAGER" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.001"/>
   <testcase name="Nieprawidłowy awans PROGRAMISTA" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.001"/>
   <testcase name="Nieprawidłowy awans STAZYSTA" classname="org.example.service.baseServices.EmployeeServiceTest" time="0.001"/>

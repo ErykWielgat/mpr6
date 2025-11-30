@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="org.example.service.certification.CertificationServiceTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2025-11-30T11:41:17" hostname="LAPTOP-YG6E" time="0.122">
+<testsuite name="org.example.service.certification.CertificationServiceTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2025-11-30T12:04:18" hostname="LAPTOP-YG6E" time="0.137">
   <properties/>
-  <testcase name="shouldNotSendRemindersWhenNoCertificatesExpiring()" classname="org.example.service.certification.CertificationServiceTest" time="0.117"/>
-  <testcase name="shouldSendReminderWithCorrectContent()" classname="org.example.service.certification.CertificationServiceTest" time="0.005"/>
+  <testcase name="shouldThrowNullPointerExceptionWhenRepositoryReturnsNull()" classname="org.example.service.certification.CertificationServiceTest" time="0.093"/>
+  <testcase name="shouldSendEmailWithCorrectTrainingNameAndDate()" classname="org.example.service.certification.CertificationServiceTest" time="0.019"/>
+  <testcase name="shouldNotSendEmailsWhenNoCertificatesExpiring()" classname="org.example.service.certification.CertificationServiceTest" time="0.008"/>
+  <testcase name="shouldStopSendingWhenCommunicationServiceFails()" classname="org.example.service.certification.CertificationServiceTest" time="0.009"/>
+  <testcase name="shouldPropagateExceptionWhenRepositoryFails()" classname="org.example.service.certification.CertificationServiceTest" time="0.004"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

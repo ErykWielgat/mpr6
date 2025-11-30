@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="org.example.service.assignment.ProjectAssignmentServiceTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2025-11-30T11:41:14" hostname="LAPTOP-YG6E" time="1.863">
+<testsuite name="org.example.service.assignment.ProjectAssignmentServiceTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2025-11-30T12:04:16" hostname="LAPTOP-YG6E" time="1.557">
   <properties/>
-  <testcase name="shouldNotAssignTaskWhenNoEmployeesAvailable()" classname="org.example.service.assignment.ProjectAssignmentServiceTest" time="1.813"/>
-  <testcase name="shouldAssignTaskSuccessfully()" classname="org.example.service.assignment.ProjectAssignmentServiceTest" time="0.032"/>
-  <testcase name="shouldNotAssignTaskWhenEmployeeLacksSkills()" classname="org.example.service.assignment.ProjectAssignmentServiceTest" time="0.011"/>
+  <testcase name="shouldSkipUnskilledAndAssignToNextAvailable()" classname="org.example.service.assignment.ProjectAssignmentServiceTest" time="1.517"/>
+  <testcase name="shouldNotAssignTaskWhenNoEmployeesAvailable()" classname="org.example.service.assignment.ProjectAssignmentServiceTest" time="0.007"/>
+  <testcase name="shouldAssignTaskSuccessfully()" classname="org.example.service.assignment.ProjectAssignmentServiceTest" time="0.007"/>
+  <testcase name="shouldPropagateExceptionWhenRepositoryFails()" classname="org.example.service.assignment.ProjectAssignmentServiceTest" time="0.015"/>
+  <testcase name="shouldNotAssignTaskWhenEmployeeLacksSkills()" classname="org.example.service.assignment.ProjectAssignmentServiceTest" time="0.005"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[WARNING: A Java agent has been loaded dynamically (C:\Users\eryk-\.gradle\caches\modules-2\files-2.1\net.bytebuddy\byte-buddy-agent\1.14.12\be4984cb6fd1ef1d11f218a648889dfda44b8a15\byte-buddy-agent-1.14.12.jar)
 WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning

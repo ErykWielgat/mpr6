@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pl"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CertificationService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">SystemPracownikowMPR</a> &gt; <a href="index.source.html" class="el_package">org.example.service.certification</a> &gt; <span class="el_source">CertificationService.java</span></div><h1>CertificationService.java</h1><pre class="source lang-java linenums">package org.example.service.certification;
-
+import org.example.model.base.Email;
 import org.example.model.base.Employee;
 import java.time.LocalDate;
 import java.util.Map;
@@ -7,35 +7,34 @@ import java.util.Map;
 public class CertificationService {
     private final CertificateRepository repository;
     private final CommunicationService communicationService;
-    private final Logger logger; // Dummy - wymagany, ale nieużywany w logice
 
     public CertificationService(CertificateRepository repository,
-                                CommunicationService communicationService,
-<span class="fc" id="L14">                                Logger logger) {</span>
-<span class="fc" id="L15">        this.repository = repository;</span>
-<span class="fc" id="L16">        this.communicationService = communicationService;</span>
-<span class="fc" id="L17">        this.logger = logger;</span>
-<span class="fc" id="L18">    }</span>
+<span class="fc" id="L12">                                CommunicationService communicationService) {</span>
+<span class="fc" id="L13">        this.repository = repository;</span>
+<span class="fc" id="L14">        this.communicationService = communicationService;</span>
+<span class="fc" id="L15">    }</span>
 
     public int sendRemindersForExpiringCertificates(int daysThreshold) {
-        // 1. Pobierz mapę pracowników, którym kończą się certyfikaty
-<span class="fc" id="L22">        Map&lt;Employee, LocalDate&gt; expiring = repository.getExpiringCertificates(daysThreshold);</span>
+<span class="fc" id="L18">        Map&lt;Employee, LocalDate&gt; expiring = repository.getExpiringCertificates(daysThreshold);</span>
+<span class="fc" id="L19">        int count = 0;</span>
 
-<span class="fc" id="L24">        int count = 0;</span>
+<span class="fc bfc" id="L21" title="All 2 branches covered.">        for (Map.Entry&lt;Employee, LocalDate&gt; entry : expiring.entrySet()) {</span>
+<span class="fc" id="L22">            Employee emp = entry.getKey();</span>
+<span class="fc" id="L23">            LocalDate expiryDate = entry.getValue();</span>
 
-        // 2. Przeiteruj po mapie i wyślij przypomnienie do każdego
-<span class="fc bfc" id="L27" title="All 2 branches covered.">        for (Map.Entry&lt;Employee, LocalDate&gt; entry : expiring.entrySet()) {</span>
-<span class="fc" id="L28">            Employee emp = entry.getKey();</span>
-<span class="fc" id="L29">            LocalDate expiryDate = entry.getValue();</span>
+            // Logika biznesowa: Tworzenie maila z nazwą szkolenia
+<span class="fc" id="L26">            String subject = &quot;Przypomnienie o szkoleniu&quot;;</span>
+<span class="fc" id="L27">            String content = &quot;Witaj &quot; + emp.getFirstName() +</span>
+                    &quot;, Twoje szkolenie BHP wygasa dnia: &quot; + expiryDate;
 
-<span class="fc" id="L31">            String message = emp.getFirstName() + &quot;, Twój certyfikat wygasa dnia: &quot; + expiryDate;</span>
+            // Tworzymy obiekt DTO
+<span class="fc" id="L31">            Email email = new Email(emp.getEmail(), subject, content);</span>
 
-            // Wywołanie serwisu komunikacji
-<span class="fc" id="L34">            communicationService.sendReminder(emp, message);</span>
+            // Wysyłamy
+<span class="fc" id="L34">            communicationService.send(email);</span>
 <span class="fc" id="L35">            count++;</span>
 <span class="fc" id="L36">        }</span>
-
-<span class="fc" id="L38">        return count; // Zwracamy liczbę wysłanych powiadomień</span>
+<span class="fc" id="L37">        return count;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

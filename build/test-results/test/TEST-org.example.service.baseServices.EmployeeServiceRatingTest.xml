@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="org.example.service.baseServices.EmployeeServiceRatingTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2025-11-30T11:41:16" hostname="LAPTOP-YG6E" time="0.259">
+<testsuite name="org.example.service.baseServices.EmployeeServiceRatingTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2025-11-30T12:04:18" hostname="LAPTOP-YG6E" time="0.161">
   <properties/>
-  <testcase name="Top rating employee wśród Jan Kowalski i Anna Nowak" classname="org.example.service.baseServices.EmployeeServiceRatingTest" time="0.136"/>
-  <testcase name="Top rating employee wśród Piotr Zieliński i Ela Nowak" classname="org.example.service.baseServices.EmployeeServiceRatingTest" time="0.007"/>
-  <testcase name="Średnia dla ocen 5,2022,3,4.0 powinna wynosić {5}" classname="org.example.service.baseServices.EmployeeServiceRatingTest" time="0.017"/>
-  <testcase name="Średnia dla ocen 2,2021,4,3.0 powinna wynosić {5}" classname="org.example.service.baseServices.EmployeeServiceRatingTest" time="0.016"/>
-  <testcase name="Średnia dla ocen 1,2020,5,3.0 powinna wynosić {5}" classname="org.example.service.baseServices.EmployeeServiceRatingTest" time="0.004"/>
-  <testcase name="Średnia dla ocen 5,2022,5" classname="org.example.service.baseServices.EmployeeServiceRatingTest" time="0.004"/>
-  <testcase name="Średnia dla ocen 3,2021,3" classname="org.example.service.baseServices.EmployeeServiceRatingTest" time="0.003"/>
-  <testcase name="Średnia dla ocen 1,2020,1" classname="org.example.service.baseServices.EmployeeServiceRatingTest" time="0.002"/>
-  <testcase name="Średnia dla jednej oceny 5 w roku 2023" classname="org.example.service.baseServices.EmployeeServiceRatingTest" time="0.002"/>
-  <testcase name="Średnia dla jednej oceny 3 w roku 2022" classname="org.example.service.baseServices.EmployeeServiceRatingTest" time="0.002"/>
-  <testcase name="Średnia dla jednej oceny 1 w roku 2021" classname="org.example.service.baseServices.EmployeeServiceRatingTest" time="0.004"/>
-  <testcase name="Marek Kowal (marek@example.com) - CompanyE - PREZES - 25000,00 średnia z ocen [5, 4, 3]" classname="org.example.service.baseServices.EmployeeServiceRatingTest" time="0.007"/>
-  <testcase name="Ela Nowak (ela@example.com) - CompanyF - MANAGER - 12000,00 średnia z ocen [1, 2, 3, 4, 5]" classname="org.example.service.baseServices.EmployeeServiceRatingTest" time="0.001"/>
+  <testcase name="Top rating employee wśród Jan Kowalski i Anna Nowak" classname="org.example.service.baseServices.EmployeeServiceRatingTest" time="0.09"/>
+  <testcase name="Top rating employee wśród Piotr Zieliński i Ela Nowak" classname="org.example.service.baseServices.EmployeeServiceRatingTest" time="0.002"/>
+  <testcase name="Średnia dla ocen 5,2022,3,4.0 powinna wynosić {5}" classname="org.example.service.baseServices.EmployeeServiceRatingTest" time="0.01"/>
+  <testcase name="Średnia dla ocen 2,2021,4,3.0 powinna wynosić {5}" classname="org.example.service.baseServices.EmployeeServiceRatingTest" time="0.002"/>
+  <testcase name="Średnia dla ocen 1,2020,5,3.0 powinna wynosić {5}" classname="org.example.service.baseServices.EmployeeServiceRatingTest" time="0.003"/>
+  <testcase name="Średnia dla ocen 5,2022,5" classname="org.example.service.baseServices.EmployeeServiceRatingTest" time="0.003"/>
+  <testcase name="Średnia dla ocen 3,2021,3" classname="org.example.service.baseServices.EmployeeServiceRatingTest" time="0.002"/>
+  <testcase name="Średnia dla ocen 1,2020,1" classname="org.example.service.baseServices.EmployeeServiceRatingTest" time="0.001"/>
+  <testcase name="Średnia dla jednej oceny 5 w roku 2023" classname="org.example.service.baseServices.EmployeeServiceRatingTest" time="0.001"/>
+  <testcase name="Średnia dla jednej oceny 3 w roku 2022" classname="org.example.service.baseServices.EmployeeServiceRatingTest" time="0.0"/>
+  <testcase name="Średnia dla jednej oceny 1 w roku 2021" classname="org.example.service.baseServices.EmployeeServiceRatingTest" time="0.001"/>
+  <testcase name="Marek Kowal (marek@example.com) - CompanyE - PREZES - 25000,00 średnia z ocen [5, 4, 3]" classname="org.example.service.baseServices.EmployeeServiceRatingTest" time="0.006"/>
+  <testcase name="Ela Nowak (ela@example.com) - CompanyF - MANAGER - 12000,00 średnia z ocen [1, 2, 3, 4, 5]" classname="org.example.service.baseServices.EmployeeServiceRatingTest" time="0.002"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

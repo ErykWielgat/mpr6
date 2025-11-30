@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.example.service.baseServices.EmployeeSeniorityServiceTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2025-11-30T11:41:16" hostname="LAPTOP-YG6E" time="0.239">
+  <properties/>
+  <testcase name="Zakres 0-4 lat → liczba pracowników: 1" classname="org.example.service.baseServices.EmployeeSeniorityServiceTest" time="0.091"/>
+  <testcase name="Zakres 5-9 lat → liczba pracowników: 2" classname="org.example.service.baseServices.EmployeeSeniorityServiceTest" time="0.003"/>
+  <testcase name="Zakres 10-20 lat → liczba pracowników: 1" classname="org.example.service.baseServices.EmployeeSeniorityServiceTest" time="0.003"/>
+  <testcase name="Anna Nowak powinien mieć staż 3 lat" classname="org.example.service.baseServices.EmployeeSeniorityServiceTest" time="0.007"/>
+  <testcase name="Piotr Zieliński powinien mieć staż 25 lat" classname="org.example.service.baseServices.EmployeeSeniorityServiceTest" time="0.003"/>
+  <testcase name="Raport powinien pokazać 1 pracowników ze stażem 1 lat" classname="org.example.service.baseServices.EmployeeSeniorityServiceTest" time="0.01"/>
+  <testcase name="Raport powinien pokazać 2 pracowników ze stażem 4 lat" classname="org.example.service.baseServices.EmployeeSeniorityServiceTest" time="0.001"/>
+  <testcase name="Raport powinien pokazać 1 pracowników ze stażem 6 lat" classname="org.example.service.baseServices.EmployeeSeniorityServiceTest" time="0.003"/>
+  <testcase name="Raport powinien pokazać 1 pracowników ze stażem 15 lat" classname="org.example.service.baseServices.EmployeeSeniorityServiceTest" time="0.002"/>
+  <testcase name="Staż dla daty 2010-01-01 powinien wynosić 15 lat" classname="org.example.service.baseServices.EmployeeSeniorityServiceTest" time="0.021"/>
+  <testcase name="Staż dla daty 2020-05-10 powinien wynosić 5 lat" classname="org.example.service.baseServices.EmployeeSeniorityServiceTest" time="0.002"/>
+  <testcase name="Staż dla daty 2024-02-29 powinien wynosić 1 lat" classname="org.example.service.baseServices.EmployeeSeniorityServiceTest" time="0.002"/>
+  <testcase name="Jubileusz dla stażu 10 lat powinien = true" classname="org.example.service.baseServices.EmployeeSeniorityServiceTest" time="0.004"/>
+  <testcase name="Jubileusz dla stażu 20 lat powinien = true" classname="org.example.service.baseServices.EmployeeSeniorityServiceTest" time="0.003"/>
+  <testcase name="Jubileusz dla stażu 7 lat powinien = false" classname="org.example.service.baseServices.EmployeeSeniorityServiceTest" time="0.001"/>
+  <testcase name="Jubileusz dla stażu 1 lat powinien = false" classname="org.example.service.baseServices.EmployeeSeniorityServiceTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pl"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TeamService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">SystemPracownikowMPR</a> &gt; <a href="index.source.html" class="el_package">org.example.service.other</a> &gt; <span class="el_source">TeamService.java</span></div><h1>TeamService.java</h1><pre class="source lang-java linenums">package org.example.service.other;
+
+import org.example.model.base.Employee;
+import org.example.model.base.Position;
+import org.example.model.base.ProjectTeam;
+
+import java.util.List;
+
+<span class="fc" id="L9">public class TeamService {</span>
+
+    public ProjectTeam createTeam(String name, int maxSize) {
+<span class="fc bfc" id="L12" title="All 2 branches covered.">        if (maxSize &lt; 2) {</span>
+<span class="fc" id="L13">            throw new IllegalArgumentException(&quot;Team size must be at least 2 to meet diversity requirements&quot;);</span>
+        }
+<span class="fc" id="L15">        return new ProjectTeam(name, maxSize);</span>
+    }
+
+    public void addEmployeeToTeam(Employee emp, ProjectTeam team) {
+<span class="fc" id="L19">        List&lt;Employee&gt; employees = team.getEmployees();</span>
+
+<span class="fc bfc" id="L21" title="All 2 branches covered.">        if (employees.size() &gt;= team.getMaxSize()) {</span>
+<span class="fc" id="L22">            throw new IllegalStateException(&quot;Team is full&quot;);</span>
+        }
+<span class="pc bpc" id="L24" title="1 of 2 branches missed.">        if (employees.contains(emp)) {</span>
+<span class="nc" id="L25">            throw new IllegalStateException(&quot;Employee already in team&quot;);</span>
+        }
+<span class="fc" id="L27">        employees.add(emp);</span>
+<span class="fc" id="L28">    }</span>
+
+    public void moveEmployee(Employee emp, ProjectTeam from, ProjectTeam to) {
+<span class="fc" id="L31">        List&lt;Employee&gt; fromEmployees = from.getEmployees();</span>
+<span class="fc" id="L32">        List&lt;Employee&gt; toEmployees = to.getEmployees();</span>
+
+<span class="pc bpc" id="L34" title="1 of 2 branches missed.">        if (!fromEmployees.contains(emp)) {</span>
+<span class="nc" id="L35">            throw new IllegalStateException(&quot;Employee not in source team&quot;);</span>
+        }
+<span class="fc bfc" id="L37" title="All 2 branches covered.">        if (toEmployees.contains(emp)) {</span>
+<span class="fc" id="L38">            throw new IllegalStateException(&quot;Employee already in team&quot;);</span>
+        }
+<span class="fc bfc" id="L40" title="All 2 branches covered.">        if (toEmployees.size() &gt;= to.getMaxSize()) {</span>
+<span class="fc" id="L41">            throw new IllegalStateException(&quot;Team is full&quot;);</span>
+        }
+
+<span class="fc" id="L44">        fromEmployees.remove(emp);</span>
+<span class="fc" id="L45">        toEmployees.add(emp);</span>
+<span class="fc" id="L46">    }</span>
+
+    public boolean validateTeamComposition(ProjectTeam team) {
+<span class="fc" id="L49">        boolean hasManager = false;</span>
+<span class="fc" id="L50">        boolean hasProgrammer = false;</span>
+
+<span class="fc bfc" id="L52" title="All 2 branches covered.">        for (Employee employee : team.getEmployees()) {</span>
+<span class="fc bfc" id="L53" title="All 2 branches covered.">            if (employee.getPosition() == Position.MANAGER) {</span>
+<span class="fc" id="L54">                hasManager = true;</span>
+            }
+<span class="fc bfc" id="L56" title="All 2 branches covered.">            if (employee.getPosition() == Position.PROGRAMISTA) {</span>
+<span class="fc" id="L57">                hasProgrammer = true;</span>
+            }
+
+<span class="fc bfc" id="L60" title="All 4 branches covered.">            if (hasManager &amp;&amp; hasProgrammer) {</span>
+<span class="fc" id="L61">                return true;</span>
+            }
+<span class="fc" id="L63">        }</span>
+
+<span class="fc" id="L65">        return false;</span>
+    }
+
+    public java.util.List&lt;Employee&gt; getEmployees(ProjectTeam team) {
+<span class="nc" id="L69">        return team.getEmployees();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

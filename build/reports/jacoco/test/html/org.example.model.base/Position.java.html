@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pl"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Position.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">SystemPracownikowMPR</a> &gt; <a href="index.source.html" class="el_package">org.example.model.base</a> &gt; <span class="el_source">Position.java</span></div><h1>Position.java</h1><pre class="source lang-java linenums">package org.example.model.base;
+
+<span class="fc" id="L3">public enum Position {</span>
+<span class="fc" id="L4">    PREZES(25000, 1, 30000),</span>
+<span class="fc" id="L5">    WICEPREZES(18000, 2, 22000),</span>
+<span class="fc" id="L6">    MANAGER(12000, 3, 15000),</span>
+<span class="fc" id="L7">    PROGRAMISTA(8000, 4, 12000),</span>
+<span class="fc" id="L8">    STAZYSTA(3000, 5, 5000);</span>
+
+    private final double baseSalary;
+    private final int hierarchyLevel;
+    private final double maxSalary;
+
+<span class="fc" id="L14">    Position(double baseSalary, int hierarchyLevel, double maxSalary) {</span>
+<span class="fc" id="L15">        this.baseSalary = baseSalary;</span>
+<span class="fc" id="L16">        this.hierarchyLevel = hierarchyLevel;</span>
+<span class="fc" id="L17">        this.maxSalary = maxSalary;</span>
+<span class="fc" id="L18">    }</span>
+
+<span class="fc" id="L20">    public double getBaseSalary() { return baseSalary; }</span>
+<span class="fc" id="L21">    public int getHierarchyLevel() { return hierarchyLevel; }</span>
+<span class="fc" id="L22">    public double getMaxSalary() { return maxSalary; }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

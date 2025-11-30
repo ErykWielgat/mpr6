@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pl"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ApiService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">SystemPracownikowMPR</a> &gt; <a href="index.source.html" class="el_package">org.example.service.import_Api_CVS</a> &gt; <span class="el_source">ApiService.java</span></div><h1>ApiService.java</h1><pre class="source lang-java linenums">package org.example.service.import_Api_CVS;
+
+import com.google.gson.*;
+import org.example.exception.ApiException;
+import org.example.model.base.Employee;
+import org.example.model.base.Position;
+
+import java.io.IOException;
+import java.net.URI;
+import java.net.http.*;
+import java.util.ArrayList;
+import java.util.List;
+
+<span class="nc" id="L14">public class ApiService {</span>
+
+    public List&lt;Employee&gt; fetchEmployeesFromApi() throws ApiException {
+<span class="nc" id="L17">        List&lt;Employee&gt; employees = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L18">        HttpClient client = HttpClient.newHttpClient();</span>
+
+<span class="nc" id="L20">        HttpRequest request = HttpRequest.newBuilder().uri(URI.create(&quot;https://jsonplaceholder.typicode.com/users&quot;)).GET().build();</span>
+
+        try {
+<span class="nc" id="L23">            HttpResponse&lt;String&gt; response = client.send(request, HttpResponse.BodyHandlers.ofString());</span>
+
+<span class="nc bnc" id="L25" title="All 2 branches missed.">            if (response.statusCode() != 200) {</span>
+<span class="nc" id="L26">                throw new ApiException(&quot;błąd HTTP: &quot; + response.statusCode());</span>
+            }
+
+<span class="nc" id="L29">            Gson gson = new Gson();</span>
+<span class="nc" id="L30">            JsonArray users = gson.fromJson(response.body(), JsonArray.class);</span>
+
+<span class="nc bnc" id="L32" title="All 2 branches missed.">            for (JsonElement element : users) {</span>
+<span class="nc" id="L33">                JsonObject user = element.getAsJsonObject();</span>
+
+<span class="nc" id="L35">                String fullName = user.get(&quot;name&quot;).getAsString();</span>
+<span class="nc" id="L36">                String[] parts = fullName.split(&quot; &quot;, 2);</span>
+<span class="nc" id="L37">                String firstName = parts[0];</span>
+<span class="nc" id="L38">                String lastName = parts[1];</span>
+<span class="nc" id="L39">                String email = user.get(&quot;email&quot;).getAsString();</span>
+<span class="nc" id="L40">                String company = user.getAsJsonObject(&quot;company&quot;).get(&quot;name&quot;).getAsString();</span>
+<span class="nc" id="L41">                employees.add(new Employee(firstName, lastName, email, company, Position.PROGRAMISTA));</span>
+
+<span class="nc" id="L43">            }</span>
+
+<span class="nc" id="L45">        } catch (IOException | InterruptedException | JsonSyntaxException e) {</span>
+<span class="nc" id="L46">            throw new ApiException(&quot;Błąd pobierania danych z API: &quot; + e.getMessage());</span>
+<span class="nc" id="L47">        }</span>
+
+<span class="nc" id="L49">        return employees;</span>
+    }
+}
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

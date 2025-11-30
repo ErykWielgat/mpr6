@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta http-equiv="x-ua-compatible" content="IE=edge"/>
+<title>Test results - EmployeeSeniorityServiceTest</title>
+<link href="../css/base-style.css" rel="stylesheet" type="text/css"/>
+<link href="../css/style.css" rel="stylesheet" type="text/css"/>
+<script src="../js/report.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="content">
+<h1>EmployeeSeniorityServiceTest</h1>
+<div class="breadcrumbs">
+<a href="../index.html">all</a> &gt; 
+<a href="../packages/org.example.service.baseServices.html">org.example.service.baseServices</a> &gt; EmployeeSeniorityServiceTest</div>
+<div id="summary">
+<table>
+<tr>
+<td>
+<div class="summaryGroup">
+<table>
+<tr>
+<td>
+<div class="infoBox" id="tests">
+<div class="counter">16</div>
+<p>tests</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="failures">
+<div class="counter">0</div>
+<p>failures</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="ignored">
+<div class="counter">0</div>
+<p>ignored</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="duration">
+<div class="counter">0.158s</div>
+<p>duration</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</td>
+<td>
+<div class="infoBox success" id="successRate">
+<div class="percent">100%</div>
+<p>successful</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div id="tabs">
+<ul class="tabLinks">
+<li>
+<a href="#tab0">Tests</a>
+</li>
+</ul>
+<div id="tab0" class="tab">
+<h2>Tests</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Method name</th>
+<th>Duration</th>
+<th>Result</th>
+</tr>
+</thead>
+<tr>
+<td class="success">Staż dla daty 2010-01-01 powinien wynosić 15 lat</td>
+<td class="success">shouldCalculateSeniorityCorrectly(LocalDate, int)[1]</td>
+<td class="success">0.021s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Staż dla daty 2020-05-10 powinien wynosić 5 lat</td>
+<td class="success">shouldCalculateSeniorityCorrectly(LocalDate, int)[2]</td>
+<td class="success">0.002s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Staż dla daty 2024-02-29 powinien wynosić 1 lat</td>
+<td class="success">shouldCalculateSeniorityCorrectly(LocalDate, int)[3]</td>
+<td class="success">0.002s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Anna Nowak powinien mieć staż 3 lat</td>
+<td class="success">shouldCalculateSeniorityUsingMethodSource(Employee, String, int)[1]</td>
+<td class="success">0.007s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Piotr Zieliński powinien mieć staż 25 lat</td>
+<td class="success">shouldCalculateSeniorityUsingMethodSource(Employee, String, int)[2]</td>
+<td class="success">0.003s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Jubileusz dla stażu 10 lat powinien = true</td>
+<td class="success">shouldDetectJubileeEmployees(int, boolean)[1]</td>
+<td class="success">0.004s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Jubileusz dla stażu 20 lat powinien = true</td>
+<td class="success">shouldDetectJubileeEmployees(int, boolean)[2]</td>
+<td class="success">0.003s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Jubileusz dla stażu 7 lat powinien = false</td>
+<td class="success">shouldDetectJubileeEmployees(int, boolean)[3]</td>
+<td class="success">0.001s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Jubileusz dla stażu 1 lat powinien = false</td>
+<td class="success">shouldDetectJubileeEmployees(int, boolean)[4]</td>
+<td class="success">0.002s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Zakres 0-4 lat → liczba pracowników: 1</td>
+<td class="success">shouldFilterEmployeesBySeniorityRange(int, int, int)[1]</td>
+<td class="success">0.091s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Zakres 5-9 lat → liczba pracowników: 2</td>
+<td class="success">shouldFilterEmployeesBySeniorityRange(int, int, int)[2]</td>
+<td class="success">0.003s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Zakres 10-20 lat → liczba pracowników: 1</td>
+<td class="success">shouldFilterEmployeesBySeniorityRange(int, int, int)[3]</td>
+<td class="success">0.003s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Raport powinien pokazać 1 pracowników ze stażem 1 lat</td>
+<td class="success">shouldGenerateSeniorityDemographicReport(int, int)[1]</td>
+<td class="success">0.010s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Raport powinien pokazać 2 pracowników ze stażem 4 lat</td>
+<td class="success">shouldGenerateSeniorityDemographicReport(int, int)[2]</td>
+<td class="success">0.001s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Raport powinien pokazać 1 pracowników ze stażem 6 lat</td>
+<td class="success">shouldGenerateSeniorityDemographicReport(int, int)[3]</td>
+<td class="success">0.003s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">Raport powinien pokazać 1 pracowników ze stażem 15 lat</td>
+<td class="success">shouldGenerateSeniorityDemographicReport(int, int)[4]</td>
+<td class="success">0.002s</td>
+<td class="success">passed</td>
+</tr>
+</table>
+</div>
+</div>
+<div id="footer">
+<p>
+<div>
+<label class="hidden" id="label-for-line-wrapping-toggle" for="line-wrapping-toggle">Wrap lines
+<input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
+</label>
+</div>Generated by 
+<a href="http://www.gradle.org">Gradle 8.10</a> at 30 lis 2025, 12:41:17</p>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pl"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Main.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">SystemPracownikowMPR</a> &gt; <a href="index.source.html" class="el_package">org.example</a> &gt; <span class="el_source">Main.java</span></div><h1>Main.java</h1><pre class="source lang-java linenums">package org.example;
+import org.example.exception.*;
+import org.example.model.base.CompanyStatistics;
+import org.example.model.base.Employee;
+import org.example.model.base.ImportSummary;
+import org.example.model.base.Position;
+import org.example.service.import_Api_CVS.ApiService;
+import org.example.service.import_Api_CVS.ImportService;
+import org.example.service.other.EmployeeService;
+
+import java.util.List;
+import java.util.Map;
+
+import static org.example.model.base.Position.*;
+
+<span class="nc" id="L16">public class Main {</span>
+    public static void main(String[] args) {
+<span class="nc" id="L18">        EmployeeService system = new EmployeeService();</span>
+<span class="nc" id="L19">        ImportService importService = new ImportService(system);</span>
+<span class="nc" id="L20">        ApiService apiService = new ApiService();</span>
+
+<span class="nc" id="L22">        system.addEmployee(new Employee(&quot;Jan&quot;, &quot;Kowalski&quot;, &quot;jan.k@techcorp.pl&quot;, &quot;TechCorp&quot;, MANAGER));</span>
+<span class="nc" id="L23">        system.addEmployee(new Employee(&quot;Anna&quot;, &quot;Nowak&quot;, &quot;anna.n@techcorp.pl&quot;, &quot;TechCorp&quot;, PROGRAMISTA));</span>
+<span class="nc" id="L24">        system.addEmployee(new Employee(&quot;Michał&quot;, &quot;Wiśniewski&quot;, &quot;michal.w@devhouse.pl&quot;, &quot;DevHouse&quot;, STAZYSTA));</span>
+<span class="nc" id="L25">        system.addEmployee(new Employee(&quot;Eryk&quot;, &quot;Wielgat&quot;, &quot;eryk.w@techcorp.pl&quot;, &quot;TechCorp&quot;, PREZES));</span>
+<span class="nc" id="L26">        system.addEmployee(new Employee(&quot;Ewa&quot;, &quot;Zielińska&quot;, &quot;ewa.z@techcorp.pl&quot;, &quot;TechCorp&quot;, WICEPREZES));</span>
+
+
+<span class="nc" id="L29">        System.out.println(&quot;\n********* Wszyscy pracownicy *********&quot;);</span>
+<span class="nc" id="L30">        system.displayAll();</span>
+
+<span class="nc" id="L32">        System.out.println(&quot;\n********* Pracownicy firmy TechCorp *********&quot;);</span>
+<span class="nc bnc" id="L33" title="All 2 branches missed.">        for (Employee p : system.findByCompany(&quot;TechCorp&quot;)) {</span>
+<span class="nc" id="L34">            System.out.println(p);</span>
+<span class="nc" id="L35">        }</span>
+
+<span class="nc" id="L37">        System.out.println(&quot;\n********* Posortowani po nazwisku *********&quot;);</span>
+<span class="nc bnc" id="L38" title="All 2 branches missed.">        for (Employee p : system.sortByLastName()) {</span>
+<span class="nc" id="L39">            System.out.println(p);</span>
+<span class="nc" id="L40">        }</span>
+
+<span class="nc" id="L42">        System.out.println(&quot;\n********* Grupowanie po stanowisku *********&quot;);</span>
+<span class="nc" id="L43">        Map&lt;Position, List&lt;Employee&gt;&gt; grupy = system.groupByPosition();</span>
+<span class="nc bnc" id="L44" title="All 2 branches missed.">        for (Position s : grupy.keySet()) {</span>
+<span class="nc" id="L45">            System.out.println(s + &quot;: &quot; + grupy.get(s).size() + &quot; pracownik(i/ów)&quot;);</span>
+<span class="nc" id="L46">        }</span>
+
+<span class="nc" id="L48">        System.out.println(&quot;\n********* Zliczanie pracowników *********&quot;);</span>
+<span class="nc" id="L49">        Map&lt;Position, Integer&gt; liczby = system.countByPosition();</span>
+<span class="nc bnc" id="L50" title="All 2 branches missed.">        for (Position s : liczby.keySet()) {</span>
+<span class="nc" id="L51">            System.out.println(s + &quot;: &quot; + liczby.get(s));</span>
+<span class="nc" id="L52">        }</span>
+
+<span class="nc" id="L54">        System.out.println(&quot;\n********* Średnie wynagrodzenie *********&quot;);</span>
+<span class="nc" id="L55">        System.out.printf(&quot;Srednie zarobki wszystkich pracownikow z bazy: %.2f zł%n&quot;, system.averageSalary());</span>
+
+<span class="nc" id="L57">        System.out.println(&quot;\n********* Najlepiej zarabiający *********&quot;);</span>
+<span class="nc" id="L58">        Employee top = system.topEarner();</span>
+<span class="nc bnc" id="L59" title="All 2 branches missed.">        if (top != null) {</span>
+<span class="nc" id="L60">            System.out.println(top);</span>
+        }
+
+<span class="nc" id="L63">        System.out.println(&quot;\n********* Import z pliku CSV *********&quot;);</span>
+        try {
+<span class="nc" id="L65">            ImportSummary summary = importService.importFromCsv(&quot;??????? nie wiem&quot;);</span>
+<span class="nc" id="L66">            System.out.println(&quot;Zaimportowano: &quot; + summary.getImportedCount());</span>
+<span class="nc bnc" id="L67" title="All 2 branches missed.">            if (!summary.getErrors().isEmpty()) {</span>
+<span class="nc" id="L68">                System.out.println(&quot;Błędy podczas importu:&quot;);</span>
+<span class="nc bnc" id="L69" title="All 2 branches missed.">                for (String error : summary.getErrors()) {</span>
+<span class="nc" id="L70">                    System.out.println(&quot; - &quot; + error);</span>
+<span class="nc" id="L71">                }</span>
+            }
+<span class="nc" id="L73">        } catch (Exception e) {</span>
+<span class="nc" id="L74">            System.out.println(&quot;Bład importu CSV: &quot; + e.getMessage());</span>
+<span class="nc" id="L75">        }</span>
+
+<span class="nc" id="L77">        System.out.println(&quot;\n********* Pobieranie danych z API *********&quot;);</span>
+        try {
+<span class="nc" id="L79">            List&lt;Employee&gt; apiEmployees = apiService.fetchEmployeesFromApi();</span>
+<span class="nc bnc" id="L80" title="All 2 branches missed.">            for (Employee e : apiEmployees) {</span>
+<span class="nc" id="L81">                system.addEmployee(e);</span>
+<span class="nc" id="L82">            }</span>
+<span class="nc" id="L83">            System.out.println(&quot;Zaimportowano z API: &quot; + apiEmployees.size() + &quot; pracownikow&quot;);</span>
+<span class="nc" id="L84">        } catch (ApiException e) {</span>
+<span class="nc" id="L85">            System.out.println(&quot;Bład API: &quot; + e.getMessage());</span>
+<span class="nc" id="L86">        }</span>
+
+<span class="nc" id="L88">        System.out.println(&quot;\n********* Sprawdzenie spójności wynagrodzen *********&quot;);</span>
+<span class="nc" id="L89">        List&lt;Employee&gt; invalidSalaries = system.validateSalaryConsistency();</span>
+<span class="nc bnc" id="L90" title="All 2 branches missed.">        if (invalidSalaries.isEmpty()) {</span>
+<span class="nc" id="L91">            System.out.println(&quot;Wszyscy pracownicy mają poprawne wynagrodzenie.&quot;);</span>
+        } else {
+<span class="nc bnc" id="L93" title="All 2 branches missed.">            for (Employee e : invalidSalaries) {</span>
+<span class="nc" id="L94">                System.out.println(&quot;Blad: &quot; + e.getFullName() + &quot; zarabia mniej niż minimalna stawka dla &quot; + e.getPosition());</span>
+<span class="nc" id="L95">            }</span>
+        }
+
+<span class="nc" id="L98">        System.out.println(&quot;\n********* Statystyki firm *********&quot;);</span>
+<span class="nc" id="L99">        Map&lt;String, CompanyStatistics&gt; stats = system.getCompanyStatistics();</span>
+<span class="nc bnc" id="L100" title="All 2 branches missed.">        for (Map.Entry&lt;String, CompanyStatistics&gt; entry : stats.entrySet()) {</span>
+<span class="nc" id="L101">            System.out.println(entry.getKey() + &quot; -&gt; &quot; + entry.getValue());</span>
+<span class="nc" id="L102">        }</span>
+<span class="nc" id="L103">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

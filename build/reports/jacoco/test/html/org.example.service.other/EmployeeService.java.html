@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pl"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EmployeeService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">SystemPracownikowMPR</a> &gt; <a href="index.source.html" class="el_package">org.example.service.other</a> &gt; <span class="el_source">EmployeeService.java</span></div><h1>EmployeeService.java</h1><pre class="source lang-java linenums">package org.example.service.other;
+
+import org.example.model.base.Employee;
+import org.example.model.base.Position;
+import org.example.model.base.CompanyStatistics;
+
+import java.time.LocalDate;
+import java.time.Period;
+import java.util.*;
+
+<span class="fc" id="L11">public class EmployeeService {</span>
+<span class="fc" id="L12">    private final List&lt;Employee&gt; employees = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L13">    private final Map&lt;Employee, List&lt;Integer&gt;&gt; ratings = new HashMap&lt;&gt;();</span>
+
+    public void addEmployee(Employee employee) {
+<span class="fc bfc" id="L16" title="All 2 branches covered.">        for (Employee e : employees) {</span>
+<span class="pc bpc" id="L17" title="1 of 2 branches missed.">            if (e.getEmail().equalsIgnoreCase(employee.getEmail())) {</span>
+<span class="nc" id="L18">                System.out.println(&quot;Pracownik z takim emailem juz istnieje: &quot; + employee.getEmail());</span>
+<span class="nc" id="L19">                return;</span>
+            }
+<span class="fc" id="L21">        }</span>
+<span class="fc" id="L22">        employees.add(employee);</span>
+<span class="fc" id="L23">    }</span>
+
+    public void displayAll() {
+<span class="nc bnc" id="L26" title="All 2 branches missed.">        for (Employee e : employees) {</span>
+<span class="nc" id="L27">            System.out.println(e);</span>
+<span class="nc" id="L28">        }</span>
+<span class="nc" id="L29">    }</span>
+
+    public List&lt;Employee&gt; findByCompany(String company) {
+<span class="nc" id="L32">        List&lt;Employee&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L33" title="All 2 branches missed.">        for (Employee e : employees) {</span>
+<span class="nc bnc" id="L34" title="All 2 branches missed.">            if (e.getCompany().equalsIgnoreCase(company)) {</span>
+<span class="nc" id="L35">                result.add(e);</span>
+            }
+<span class="nc" id="L37">        }</span>
+<span class="nc" id="L38">        return result;</span>
+    }
+
+    public List&lt;Employee&gt; sortByLastName() {
+<span class="nc" id="L42">        List&lt;Employee&gt; copy = new ArrayList&lt;&gt;(employees);</span>
+<span class="nc" id="L43">        copy.sort(Comparator.comparing(Employee::getLastName));</span>
+<span class="nc" id="L44">        return copy;</span>
+    }
+
+    public Map&lt;Position, List&lt;Employee&gt;&gt; groupByPosition() {
+<span class="nc" id="L48">        Map&lt;Position, List&lt;Employee&gt;&gt; map = new HashMap&lt;&gt;();</span>
+<span class="nc bnc" id="L49" title="All 2 branches missed.">        for (Employee e : employees) {</span>
+<span class="nc" id="L50">            Position p = e.getPosition();</span>
+<span class="nc" id="L51">            map.computeIfAbsent(p, k -&gt; new ArrayList&lt;&gt;()).add(e);</span>
+<span class="nc" id="L52">        }</span>
+<span class="nc" id="L53">        return map;</span>
+    }
+
+    public Map&lt;Position, Integer&gt; countByPosition() {
+<span class="nc" id="L57">        Map&lt;Position, Integer&gt; map = new HashMap&lt;&gt;();</span>
+<span class="nc bnc" id="L58" title="All 2 branches missed.">        for (Employee e : employees) {</span>
+<span class="nc" id="L59">            Position p = e.getPosition();</span>
+<span class="nc" id="L60">            map.put(p, map.getOrDefault(p, 0) + 1);</span>
+<span class="nc" id="L61">        }</span>
+<span class="nc" id="L62">        return map;</span>
+    }
+
+    public double averageSalary() {
+<span class="nc bnc" id="L66" title="All 2 branches missed.">        if (employees.isEmpty()) return 0;</span>
+<span class="nc" id="L67">        double sum = 0;</span>
+<span class="nc bnc" id="L68" title="All 2 branches missed.">        for (Employee e : employees) {</span>
+<span class="nc" id="L69">            sum += e.getSalary();</span>
+<span class="nc" id="L70">        }</span>
+<span class="nc" id="L71">        return sum / employees.size();</span>
+    }
+
+    public Employee topEarner() {
+<span class="nc bnc" id="L75" title="All 2 branches missed.">        if (employees.isEmpty()) return null;</span>
+<span class="nc" id="L76">        Employee best = employees.get(0);</span>
+<span class="nc bnc" id="L77" title="All 2 branches missed.">        for (Employee e : employees) {</span>
+<span class="nc bnc" id="L78" title="All 2 branches missed.">            if (e.getSalary() &gt; best.getSalary()) {</span>
+<span class="nc" id="L79">                best = e;</span>
+            }
+<span class="nc" id="L81">        }</span>
+<span class="nc" id="L82">        return best;</span>
+    }
+
+    public List&lt;Employee&gt; validateSalaryConsistency() {
+<span class="nc" id="L86">        List&lt;Employee&gt; invalid = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L87" title="All 2 branches missed.">        for (Employee e : employees) {</span>
+<span class="nc bnc" id="L88" title="All 4 branches missed.">            if (e.getSalary() &lt; e.getPosition().getBaseSalary() || e.getSalary() &gt; e.getPosition().getMaxSalary()) {</span>
+<span class="nc" id="L89">                invalid.add(e);</span>
+            }
+<span class="nc" id="L91">        }</span>
+<span class="nc" id="L92">        return invalid;</span>
+    }
+
+    public Map&lt;String, CompanyStatistics&gt; getCompanyStatistics() {
+<span class="nc" id="L96">        Map&lt;String, List&lt;Employee&gt;&gt; grouped = new HashMap&lt;&gt;();</span>
+<span class="nc bnc" id="L97" title="All 2 branches missed.">        for (Employee e : employees) {</span>
+<span class="nc" id="L98">            grouped.computeIfAbsent(e.getCompany(), k -&gt; new ArrayList&lt;&gt;()).add(e);</span>
+<span class="nc" id="L99">        }</span>
+
+<span class="nc" id="L101">        Map&lt;String, CompanyStatistics&gt; stats = new HashMap&lt;&gt;();</span>
+<span class="nc bnc" id="L102" title="All 2 branches missed.">        for (String company : grouped.keySet()) {</span>
+<span class="nc" id="L103">            List&lt;Employee&gt; list = grouped.get(company);</span>
+<span class="nc" id="L104">            int count = list.size();</span>
+<span class="nc" id="L105">            double sum = 0;</span>
+<span class="nc" id="L106">            Employee top = null;</span>
+
+<span class="nc bnc" id="L108" title="All 2 branches missed.">            for (Employee e : list) {</span>
+<span class="nc" id="L109">                sum += e.getSalary();</span>
+<span class="nc bnc" id="L110" title="All 4 branches missed.">                if (top == null || e.getSalary() &gt; top.getSalary()) {</span>
+<span class="nc" id="L111">                    top = e;</span>
+                }
+<span class="nc" id="L113">            }</span>
+
+<span class="nc bnc" id="L115" title="All 2 branches missed.">            double avg = count &gt; 0 ? sum / count : 0;</span>
+<span class="nc" id="L116">            stats.put(company, new CompanyStatistics(count, avg, top.getFullName()));</span>
+<span class="nc" id="L117">        }</span>
+
+<span class="nc" id="L119">        return stats;</span>
+    }
+
+
+    public void promote(Employee employee, Position newPosition) {
+<span class="fc bfc" id="L124" title="All 2 branches covered.">        if (newPosition.getHierarchyLevel() &gt;= employee.getPosition().getHierarchyLevel()) {</span>
+<span class="fc" id="L125">            throw new IllegalArgumentException(</span>
+<span class="fc" id="L126">                    &quot;Awans możliwy tylko na wyższe stanowisko niż obecne: &quot; + employee.getPosition());</span>
+        }
+<span class="fc" id="L128">        employee.setSalary(newPosition.getBaseSalary());</span>
+<span class="fc" id="L129">        employee.setPosition(newPosition);</span>
+<span class="fc" id="L130">    }</span>
+
+    public void giveRaise(Employee employee, double percentage) {
+<span class="pc bpc" id="L133" title="1 of 2 branches missed.">        if (percentage &lt;= 0) {</span>
+<span class="nc" id="L134">            throw new IllegalArgumentException(&quot;Procent podwyżki musi być dodatni&quot;);</span>
+        }
+<span class="fc" id="L136">        double newSalary = employee.getSalary() * (1 + percentage / 100);</span>
+<span class="fc bfc" id="L137" title="All 2 branches covered.">        if (newSalary &gt; employee.getPosition().getMaxSalary()) {</span>
+<span class="fc" id="L138">            throw new IllegalArgumentException(</span>
+<span class="fc" id="L139">                    &quot;Przekroczono maksymalną pensję dla stanowiska &quot; + employee.getPosition());</span>
+        }
+<span class="fc" id="L141">        employee.setSalary(newSalary);</span>
+<span class="fc" id="L142">    }</span>
+
+    public void addRating(Employee employee, int year, int rating) {
+<span class="pc bpc" id="L145" title="1 of 2 branches missed.">        if (!employees.contains(employee)) {</span>
+<span class="nc" id="L146">            throw new IllegalArgumentException(&quot;Pracownik nie istnieje w bazie: &quot; + employee.getFullName());</span>
+        }
+<span class="pc bpc" id="L148" title="2 of 4 branches missed.">        if (rating &lt; 1 || rating &gt; 5) {</span>
+<span class="nc" id="L149">            throw new IllegalArgumentException(&quot;Ocena musi być w skali 1-5&quot;);</span>
+        }
+<span class="fc" id="L151">        employee.getYearlyRatings().put(year, rating);</span>
+<span class="fc" id="L152">    }</span>
+
+    public double calculateAverageRating(Employee employee) {
+<span class="fc" id="L155">        Map&lt;Integer, Integer&gt; ratings = employee.getYearlyRatings();</span>
+<span class="pc bpc" id="L156" title="1 of 2 branches missed.">        if (ratings.isEmpty()) {</span>
+<span class="nc" id="L157">            return 0.0;</span>
+        }
+
+<span class="fc" id="L160">        int sum = 0;</span>
+<span class="fc bfc" id="L161" title="All 2 branches covered.">        for (Integer rating : ratings.values()) {</span>
+<span class="fc" id="L162">            sum += rating;</span>
+<span class="fc" id="L163">        }</span>
+
+<span class="fc" id="L165">        return (double) sum / ratings.size();</span>
+    }
+
+
+    public Employee getTopRatingEmployee() {
+<span class="fc" id="L170">        Employee top = null;</span>
+<span class="fc" id="L171">        double maxAvg = 0.0;</span>
+
+<span class="fc bfc" id="L173" title="All 2 branches covered.">        for (Employee e : employees) {</span>
+<span class="fc" id="L174">            double avg = calculateAverageRating(e);</span>
+<span class="pc bpc" id="L175" title="1 of 4 branches missed.">            if (top == null || avg &gt; maxAvg) {</span>
+<span class="fc" id="L176">                top = e;</span>
+<span class="fc" id="L177">                maxAvg = avg;</span>
+            }
+<span class="fc" id="L179">        }</span>
+
+<span class="fc" id="L181">        return top;</span>
+    }
+
+
+    public int getSeniority(Employee employee) {
+<span class="pc bpc" id="L186" title="1 of 2 branches missed.">        if (employee.getHireDate() == null) {</span>
+<span class="nc" id="L187">            throw new IllegalArgumentException(&quot;Brak daty zatrudnienia&quot;);</span>
+        }
+<span class="fc" id="L189">        return Period.between(employee.getHireDate(), LocalDate.now()).getYears();</span>
+    }
+
+    public Map&lt;Integer, Integer&gt; generateSeniorityReport() {
+<span class="fc" id="L193">        Map&lt;Integer, Integer&gt; map = new HashMap&lt;&gt;();</span>
+
+<span class="fc bfc" id="L195" title="All 2 branches covered.">        for (Employee e : employees) {</span>
+<span class="fc" id="L196">            int years = getSeniority(e);</span>
+<span class="fc" id="L197">            map.put(years, map.getOrDefault(years, 0) + 1);</span>
+<span class="fc" id="L198">        }</span>
+
+<span class="fc" id="L200">        return map;</span>
+    }
+
+    public int getEmploymentYears(Employee employee) {
+<span class="pc bpc" id="L204" title="1 of 2 branches missed.">        if (employee.getHireDate() == null) {</span>
+<span class="nc" id="L205">            throw new IllegalArgumentException(&quot;Brak daty zatrudnienia&quot;);</span>
+        }
+<span class="fc" id="L207">        return Period.between(employee.getHireDate(), LocalDate.now()).getYears();</span>
+    }
+
+
+    public List&lt;Employee&gt; filterBySeniorityRange(int minYears, int maxYears) {
+<span class="fc" id="L212">        List&lt;Employee&gt; filteredEmployees = new ArrayList&lt;&gt;();</span>
+
+<span class="fc bfc" id="L214" title="All 2 branches covered.">        for (Employee e : employees) {</span>
+<span class="fc" id="L215">            int years = getEmploymentYears(e);</span>
+
+<span class="fc bfc" id="L217" title="All 4 branches covered.">            if (years &gt;= minYears &amp;&amp; years &lt;= maxYears) {</span>
+<span class="fc" id="L218">                filteredEmployees.add(e);</span>
+            }
+<span class="fc" id="L220">        }</span>
+<span class="fc" id="L221">        return filteredEmployees;</span>
+    }
+    public List&lt;Employee&gt; getJubileeEmployees() {
+<span class="fc" id="L224">        List&lt;Employee&gt; jubileeEmployees = new ArrayList&lt;&gt;();</span>
+
+<span class="fc bfc" id="L226" title="All 2 branches covered.">        for (Employee e : employees) {</span>
+<span class="fc" id="L227">            int years = getEmploymentYears(e);</span>
+<span class="pc bpc" id="L228" title="1 of 4 branches missed.">            if (years &gt; 0 &amp;&amp; years % 5 == 0) {</span>
+<span class="fc" id="L229">                jubileeEmployees.add(e);</span>
+            }
+<span class="fc" id="L231">        }</span>
+<span class="fc" id="L232">        return jubileeEmployees;</span>
+    }
+
+}
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

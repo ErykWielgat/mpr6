@@ -1,0 +1,54 @@
+# Dokumentacja Projektowa - System Zarządzania Pracownikami (MPR)
+
+## Wprowadzenie
+Niniejszy dokument opisuje architekturę oraz strategię testowania nowych modułów systemu, zaimplementowanych z użyciem ręcznych atrap testowych (Test Doubles). Celem było odizolowanie logiki biznesowej od zależności zewnętrznych bez użycia frameworków mockujących.
+
+## 1. Moduł Assignment (Przydział Zadań)
+Odpowiedzialność: Przypisywanie pracowników do zadań na podstawie dostępności i kompetencji.
+
+### Interfejsy:
+- `CalendarService`: Abstrakcja dostępu do kalendarza pracowników.
+- `CompetenceRepository`: Abstrakcja bazy danych umiejętności.
+- `AssignmentRepository`: Abstrakcja zapisu przydziałów.
+
+### Zastosowane Atrapy:
+| Typ | Klasa | Uzasadnienie |
+| --- | --- | --- |
+| **Dummy** | `ConfigurationDummy` | Obiekt konfiguracyjny wymagany przez konstruktor, ale nieużywany w logice biznesowej przydzielania. Rzuca wyjątek przy próbie użycia. |
+| **Stub** | `CalendarServiceStub` | Zwraca sztywną, predefiniowaną listę pracowników, umożliwiając deterministyczne testy bez zależności od czasu i zewnętrznego API. |
+| **Fake** | `CompetenceRepositoryFake` | Lekka implementacja in-memory (HashMap). Pozwala na pełną symulację dodawania i sprawdzania kompetencji bez bazy danych. |
+| **Spy** | `AssignmentRepositorySpy` | Rejestruje wywołania metody `save`. Umożliwia weryfikację stanu po wykonaniu testu (czy zadanie zostało przypisane do właściwej osoby). |
+
+---
+
+## 2. Moduł Certification (Certyfikacja/Szkolenia)
+Odpowiedzialność: Monitorowanie ważności certyfikatów i wysyłka powiadomień.
+
+### Interfejsy:
+- `CertificateRepository`: Dostęp do danych o certyfikatach.
+- `CommunicationService`: Abstrakcja kanału komunikacji (email/sms).
+
+### Zastosowane Atrapy:
+| Typ | Klasa | Uzasadnienie |
+| --- | --- | --- |
+| **Stub** | `CertificateRepositoryStub` | Symuluje bazę danych, zwracając mapę pracowników z konkretnymi datami wygaśnięcia certyfikatów (niezależnie od obecnej daty). |
+| **Spy** | `CommunicationServiceSpy` | Użyty do weryfikacji treści wiadomości. Przechowuje historię wysłanych powiadomień, co pozwala sprawdzić, czy mail zawiera poprawne dane (adresata, datę). |
+| **Mock** | `CommunicationServiceMock` | Użyty do ścisłej weryfikacji behawioralnej. Sprawdza, czy serwis komunikacji został wywołany dokładnie oczekiwaną liczbę razy. Rzuca wyjątek (AssertionError), jeśli kontrakt nie został dotrzymany. |
+
+---
+
+## 3. Moduł Export (Eksport Danych)
+Odpowiedzialność: Pobranie danych, formatowanie i zapis do pliku.
+
+### Interfejsy:
+- `EmployeeSource`: Źródło danych pracowników.
+- `EmployeeFormatter`: Logika konwersji danych na format tekstowy.
+- `FileSystem`: Abstrakcja operacji wejścia/wyjścia (I/O).
+
+### Zastosowane Atrapy:
+| Typ | Klasa | Uzasadnienie |
+| --- | --- | --- |
+| **Fake** | `InMemoryEmployeeSource` | Symulacja bazy danych w postaci listy w pamięci. Umożliwia łatwe dodawanie pracowników testowych. |
+| **Stub** | `EmployeeFormatterStub` | Zwraca przewidywalny ciąg znaków ("DANE_TESTOWE..."), co pozwala uniezależnić test zapisu od logiki formatowania (CSV/JSON). |
+| **Spy** | `FileSystemSpy` | Zapisuje "pliki" w mapie w pamięci. Umożliwia weryfikację, czy plik o danej nazwie został utworzony i jaką ma treść. |
+| **Mock** | `FileSystemMock` | Weryfikuje, czy metoda `write` została wywołana z dokładnie oczekiwaną ścieżką i zawartością. Zapewnia, że system nie nadpisze niewłaściwych plików. |
